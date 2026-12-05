@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="なろう">
+<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>なろうリーダー</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --text:#1d1d1b; --sub:#77746c; --line:#e6e3dc;
+  --accent:#1f6f5c; --accent-text:#ffffff; --badge:#d9482b; --new:#c27a00; --read:#a8a49b;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#161616; --card:#222222; --text:#ecebe7; --sub:#9a978f; --line:#333333;
+    --accent:#3fa58a; --accent-text:#0d1d18; --badge:#ff6b4d; --new:#f0b040; --read:#6b6862;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;
+  font-size:16px;line-height:1.45;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+.hidden{display:none!important}
+
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:4px;
+  padding:calc(env(safe-area-inset-top) + 6px) 8px 6px;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar h1{flex:1;margin:0 4px;font-size:18px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon{width:40px;height:40px;border:0;background:none;font-size:22px;border-radius:10px;cursor:pointer}
+.icon:active{background:var(--line)}
+.icon.spin{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.status{padding:6px 16px;font-size:12px;color:var(--sub);min-height:28px}
+
+.empty{padding:48px 24px;text-align:center;color:var(--sub)}
+
+.card{display:flex;align-items:center;gap:10px;margin:0 12px 8px;padding:12px 12px 12px 14px;
+  background:var(--card);border-radius:14px;border:1px solid var(--line)}
+.card-main{flex:1;min-width:0;cursor:pointer}
+.t{font-weight:700;font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.m{font-size:12px;color:var(--sub);margin-top:3px}
+.card.done .t{color:var(--sub);font-weight:600}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
+.badge{background:var(--badge);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
+.chip-new{color:var(--new);font-size:11px;font-weight:700}
+.next{background:var(--accent);color:var(--accent-text);font-size:13px;font-weight:700;padding:6px 12px;border-radius:10px}
+.warn{color:var(--badge)}
+
+.dhead{margin:4px 12px 12px;padding:14px;background:var(--card);border-radius:14px;border:1px solid var(--line)}
+.dhead .t{font-size:17px;-webkit-line-clamp:4}
+.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:9px 14px;border-radius:10px;
+  border:1px solid var(--line);background:var(--bg);font-size:14px;font-weight:600;cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--accent-text);border-color:var(--accent);flex:1}
+.btn.danger{color:var(--badge)}
+.hint{font-size:12px;color:var(--sub);margin:0 16px 6px}
+
+.eps{list-style:none;margin:0 12px;padding:0;background:var(--card);border-radius:14px;border:1px solid var(--line);overflow:hidden}
+.ep{display:flex;align-items:center;border-top:1px solid var(--line)}
+.ep:first-child{border-top:0}
+.ep a{flex:1;display:flex;align-items:center;gap:8px;padding:12px 14px;font-weight:600}
+.ep.read a{color:var(--read);font-weight:400}
+.ep .tag{color:var(--new);font-size:11px;font-weight:700}
+.ep .here{color:var(--accent);font-size:11px;font-weight:700}
+.ep button{border:0;background:none;width:48px;height:44px;color:var(--read);font-size:17px;cursor:pointer}
+.ep.read button{color:var(--accent)}
+
+.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));
+  border:0;background:var(--accent);color:var(--accent-text);font-weight:700;font-size:15px;
+  padding:13px 22px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer}
+
+dialog{border:0;border-radius:16px;padding:18px;width:min(92vw,440px);background:var(--card);color:var(--text)}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+dialog h2{margin:0 0 10px;font-size:17px}
+textarea{width:100%;min-height:96px;font:inherit;font-size:14px;padding:10px;border-radius:10px;
+  border:1px solid var(--line);background:var(--bg);color:var(--text);resize:vertical}
+label.opt{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:8px}
+.dlg-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.small{font-size:12px;color:var(--sub);margin:6px 0 0}
+</style>
+</head>
+<body>
+<header class="bar">
+  <button id="backBtn" class="icon hidden" aria-label="戻る">‹</button>
+  <h1 id="title">なろうリーダー</h1>
+  <button id="refreshBtn" class="icon" aria-label="更新">↻</button>
+  <button id="menuBtn" class="icon" aria-label="メニュー">⋯</button>
+</header>
+<div id="status" class="status"></div>
+<main id="list"></main>
+<main id="detail" class="hidden"></main>
+<button id="addBtn" class="fab">＋ 作品を追加</button>
+
+<dialog id="addDlg">
+  <h2>作品を追加</h2>
+  <textarea id="addInput" placeholder="作品ページのURLまたはNコード&#10;(改行で複数まとめて追加できます)"></textarea>
+  <label class="opt"><input type="radio" name="initRead" value="all" checked> 最新話まで読んだことにする</label>
+  <label class="opt"><input type="radio" name="initRead" value="none"> 1話から未読にする</label>
+  <p id="addMsg" class="small"></p>
+  <div class="dlg-actions">
+    <button class="btn" data-close>キャンセル</button>
+    <button class="btn primary" id="addOk" style="flex:0">追加</button>
+  </div>
+</dialog>
+
+<dialog id="menuDlg">
+  <h2>バックアップ</h2>
+  <p class="small">登録作品と既読位置をテキストで書き出し・読み込みできます。メモアプリなどに保存しておくと、アプリを消しても復元できます。</p>
+  <div class="actions">
+    <button class="btn" id="exportBtn">書き出してコピー</button>
+  </div>
+  <textarea id="backupText" placeholder="ここに貼り付けて「読み込み」" style="margin-top:10px"></textarea>
+  <p id="menuMsg" class="small"></p>
+  <div class="dlg-actions">
+    <button class="btn" data-close>閉じる</button>
+    <button class="btn primary" id="importBtn" style="flex:0">読み込み</button>
+  </div>
+</dialog>
+
+<script>
+'use strict';
+const KEY = 'narou-reader-v1';
+const API = 'https://api.syosetu.com/novelapi/api/';
+const SITE = 'https://ncode.syosetu.com/';
+const AUTO_REFRESH_MS = 10 * 60 * 1000;
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let db = load();
+let current = null;     // 詳細表示中のNコード
+let busy = false;
+
+/* ---------- 保存 ---------- */
+function load(){
+  try{
+    const d = JSON.parse(localStorage.getItem(KEY));
+    if(d && d.novels) return d;
+  }catch(e){}
+  return { novels:{}, lastCheck:0 };
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(db)); }
+  catch(e){ setStatus('保存に失敗しました'); }
+}
+
+/* ---------- なろう小説API(JSONP) ---------- */
+let cbSeq = 0;
+function jsonp(params){
+  return new Promise((resolve, reject) => {
+    const name = '__narou_cb' + (++cbSeq) + '_' + Date.now();
+    const s = document.createElement('script');
+    const timer = setTimeout(() => { cleanup(); reject(new Error('timeout')); }, 15000);
+    function cleanup(){ clearTimeout(timer); window[name] = () => {}; s.remove(); }
+    window[name] = data => { cleanup(); resolve(data); };
+    s.onerror = () => { cleanup(); reject(new Error('network')); };
+    s.src = API + '?' + new URLSearchParams({ ...params, out:'jsonp', callback:name });
+    document.head.appendChild(s);
+  });
+}
+
+// Nコードの配列 → { ncode(小文字): 作品情報 }
+async function fetchInfo(codes){
+  const result = {};
+  for(let i = 0; i < codes.length; i += 100){
+    const chunk = codes.slice(i, i + 100);
+    const data = await jsonp({ ncode: chunk.join('-'), of:'t-n-w-gl-nt-e-ga', lim:500 });
+    for(const item of (data || []).slice(1)){
+      if(item && item.ncode) result[String(item.ncode).toLowerCase()] = item;
+    }
+  }
+  return result;
+}
+
+function applyInfo(n, i){
+  const total = Number(i.general_all_no) || 0;
+  if(n.total && total > n.total && n.newFrom == null) n.newFrom = n.total;
+  n.title = i.title;
+  n.writer = i.writer;
+  n.total = total;
+  n.lastup = i.general_lastup;
+  n.type = Number(i.noveltype);
+  n.end = Number(i.end);
+  n.missing = false;
+}
+
+async function refresh(){
+  const codes = Object.keys(db.novels);
+  if(busy) return;
+  if(!codes.length){ render(); return; }
+  busy = true;
+  $('#refreshBtn').classList.add('spin');
+  setStatus('更新を確認しています…');
+  try{
+    const info = await fetchInfo(codes);
+    for(const c of codes){
+      if(info[c]) applyInfo(db.novels[c], info[c]);
+      else db.novels[c].missing = true;
+    }
+    db.lastCheck = Date.now();
+    save();
+    setStatus('');
+  }catch(e){
+    setStatus('更新できませんでした。通信状態を確認してください。');
+  }
+  busy = false;
+  $('#refreshBtn').classList.remove('spin');
+  render();
+}
+
+/* ---------- 補助 ---------- */
+function epUrl(n, no){ return n.type === 2 ? SITE + n.ncode + '/' : SITE + n.ncode + '/' + no + '/'; }
+function unread(n){ return Math.max(0, (n.total || 0) - (n.read || 0)); }
+function fmtDate(s){
+  if(!s) return '';
+  const y = s.slice(0,4), md = (+s.slice(5,7)) + '/' + (+s.slice(8,10)) + ' ' + s.slice(11,16);
+  return (y == new Date().getFullYear() ? '' : y + '/') + md;
+}
+function setStatus(msg){
+  if(msg){ $('#status').textContent = msg; return; }
+  $('#status').textContent = db.lastCheck
+    ? '最終確認 ' + new Date(db.lastCheck).toLocaleString('ja-JP', {month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit'})
+    : '';
+}
+function markRead(code, no, exact){
+  const n = db.novels[code];
+  if(!n) return;
+  n.read = exact ? no : Math.max(n.read || 0, no);
+  if(n.read >= n.total) n.newFrom = null;
+  save();
+}
+
+/* ---------- 画面 ---------- */
+function render(){
+  if(current && db.novels[current]) renderDetail();
+  else renderList();
+}
+
+function renderList(){
+  current = null;
+  $('#list').classList.remove('hidden');
+  $('#detail').classList.add('hidden');
+  $('#backBtn').classList.add('hidden');
+  $('#addBtn').classList.remove('hidden');
+  $('#title').textContent = 'なろうリーダー';
+  if(!busy) setStatus('');
+
+  const list = Object.values(db.novels).sort((a, b) =>
+    (unread(b) > 0) - (unread(a) > 0) || String(b.lastup || '').localeCompare(String(a.lastup || '')));
+
+  if(!list.length){
+    $('#list').innerHTML = '<div class="empty">まだ作品がありません。<br>下の「＋ 作品を追加」から登録してください。</div>';
+    return;
+  }
+
+  $('#list').innerHTML = list.map(n => {
+    const u = unread(n);
+    const next = Math.min((n.read || 0) + 1, n.total);
+    const meta = [esc(n.writer), '全' + (n.total || 0) + '話', n.end === 0 && n.type === 1 ? '完結' : '', fmtDate(n.lastup) + '更新']
+      .filter(Boolean).join(' · ');
+    return `<div class="card${u ? '' : ' done'}">
+      <div class="card-main" data-act="open" data-nc="${n.ncode}">
+        <div class="t">${esc(n.title || n.ncode)}</div>
+        <div class="m">${meta}${n.missing ? ' · <span class="warn">取得できません</span>' : ''}</div>
+      </div>
+      <div class="side">
+        ${n.newFrom != null ? `<span class="chip-new">新着 +${n.total - n.newFrom}</span>` : ''}
+        ${u ? `<span class="badge">未読 ${u}</span>
+               <a class="next" href="${epUrl(n, next)}" target="_blank" rel="noopener" data-act="read" data-nc="${n.ncode}" data-no="${next}">続き</a>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderDetail(){
+  const n = db.novels[current];
+  $('#list').classList.add('hidden');
+  $('#detail').classList.remove('hidden');
+  $('#backBtn').classList.remove('hidden');
+  $('#addBtn').classList.add('hidden');
+  $('#title').textContent = '';
+
+  const read = n.read || 0, total = n.total || 0;
+  const next = Math.min(read + 1, total);
+  const status = n.type === 2 ? '短編' : (n.end === 0 ? '完結' : '連載中');
+
+  let rows = '';
+  for(let i = total; i >= 1; i--){
+    const isRead = i <= read;
+    const isNew = n.newFrom != null && i > n.newFrom;
+    rows += `<li class="ep${isRead ? ' read' : ''}">
+      <a href="${epUrl(n, i)}" target="_blank" rel="noopener" data-act="read" data-nc="${n.ncode}" data-no="${i}">
+        <span>${n.type === 2 ? '本文' : '第' + i + '話'}</span>
+        ${isNew ? '<span class="tag">新着</span>' : ''}${i === read ? '<span class="here">ここまで既読</span>' : ''}
+      </a>
+      <button data-act="setread" data-nc="${n.ncode}" data-no="${i}" aria-label="第${i}話まで既読にする">✓</button>
+    </li>`;
+  }
+
+  $('#detail').innerHTML = `
+    <div class="dhead">
+      <div class="t">${esc(n.title || n.ncode)}</div>
+      <div class="m">${esc(n.writer)}</div>
+      <div class="m">${status} · 全${total}話 · 既読${Math.min(read, total)}話 · ${fmtDate(n.lastup)}更新</div>
+      <div class="actions">
+        ${read < total
+          ? `<a class="btn primary" href="${epUrl(n, next)}" target="_blank" rel="noopener" data-act="read" data-nc="${n.ncode}" data-no="${next}">${n.type === 2 ? '読む' : '第' + next + '話から読む'}</a>`
+          : '<span class="btn primary" style="opacity:.5">すべて既読</span>'}
+        <a class="btn" href="${SITE + n.ncode}/" target="_blank" rel="noopener">目次</a>
+      </div>
+      <div class="actions">
+        <button class="btn" data-act="allread" data-nc="${n.ncode}">すべて既読にする</button>
+        <button class="btn danger" data-act="remove" data-nc="${n.ncode}">削除</button>
+      </div>
+    </div>
+    <p class="hint">話をタップすると開いて既読になります。✓ でその話まで既読に変更できます。</p>
+    <ul class="eps">${rows}</ul>`;
+}
+
+function openDetail(code){
+  current = code;
+  render();
+  window.scrollTo(0, 0);
+}
+function closeDetail(){
+  const n = db.novels[current];
+  if(n && n.newFrom != null){ n.newFrom = null; save(); }
+  current = null;
+  render();
+  window.scrollTo(0, 0);
+}
+
+/* ---------- 操作 ---------- */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  if(!el) return;
+  const act = el.dataset.act, code = el.dataset.nc, no = Number(el.dataset.no);
+  if(act === 'open') openDetail(code);
+  else if(act === 'read'){
+    // リンクはそのまま開かせ、既読だけ記録。描画は少し遅らせる
+    markRead(code, no, false);
+    setTimeout(render, 400);
+  }
+  else if(act === 'setread'){ markRead(code, no, true); render(); }
+  else if(act === 'allread'){ markRead(code, db.novels[code].total, true); render(); }
+  else if(act === 'remove'){
+    if(confirm('「' + (db.novels[code].title || code) + '」を削除しますか?')){
+      delete db.novels[code]; save(); current = null; render();
+    }
+  }
+});
+
+$('#backBtn').onclick = closeDetail;
+$('#refreshBtn').onclick = refresh;
+$('#menuBtn').onclick = () => { $('#menuMsg').textContent = ''; $('#menuDlg').showModal(); };
+$('#addBtn').onclick = () => { $('#addMsg').textContent = ''; $('#addInput').value = ''; $('#addDlg').showModal(); };
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
+
+$('#addOk').onclick = async () => {
+  const codes = [...new Set(($('#addInput').value.match(/n\d{4}[a-z]{1,3}/gi) || []).map(s => s.toLowerCase()))];
+  const fresh = codes.filter(c => !db.novels[c]);
+  if(!codes.length){ $('#addMsg').textContent = 'URLまたはNコード(例: n1234ab)が見つかりません。'; return; }
+  if(!fresh.length){ $('#addMsg').textContent = 'すでに登録済みです。'; return; }
+  const allRead = document.querySelector('input[name=initRead]:checked').value === 'all';
+  $('#addMsg').textContent = '取得しています…';
+  try{
+    const info = await fetchInfo(fresh);
+    const notFound = [];
+    for(const c of fresh){
+      if(!info[c]){ notFound.push(c); continue; }
+      const n = { ncode:c, read:0, addedAt:Date.now() };
+      applyInfo(n, info[c]);
+      if(allRead) n.read = n.total;
+      db.novels[c] = n;
+    }
+    save();
+    render();
+    if(notFound.length){
+      $('#addMsg').textContent = '見つからなかった作品: ' + notFound.join(', ') + '(R18作品や検索除外中の作品は追加できません)';
+    }else{
+      $('#addDlg').close();
+    }
+  }catch(e){
+    $('#addMsg').textContent = '取得できませんでした。通信状態を確認してください。';
+  }
+};
+
+$('#exportBtn').onclick = async () => {
+  const text = JSON.stringify(db);
+  $('#backupText').value = text;
+  try{ await navigator.clipboard.writeText(text); $('#menuMsg').textContent = 'コピーしました。'; }
+  catch(e){ $('#backupText').select(); $('#menuMsg').textContent = '表示されたテキストをコピーしてください。'; }
+};
+$('#importBtn').onclick = () => {
+  try{
+    const d = JSON.parse($('#backupText').value);
+    if(!d || typeof d.novels !== 'object') throw 0;
+    if(!confirm('現在の内容を、貼り付けたバックアップで置き換えますか?')) return;
+    db = d; save(); current = null; render(); $('#menuDlg').close();
+  }catch(e){ $('#menuMsg').textContent = '読み込めませんでした。テキストを確認してください。'; }
+};
+
+// アプリに戻ってきたら表示を更新し、時間が経っていれば新着を確認
+document.addEventListener('visibilitychange', () => {
+  if(document.visibilityState !== 'visible') return;
+  db = load();
+  render();
+  if(Date.now() - (db.lastCheck || 0) > AUTO_REFRESH_MS) refresh();
+});
+
+render();
+refresh();
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 {
-  "name": "なろうリーダー",
-  "short_name": "なろう",
+  "name": "Novera",
+  "short_name": "Novera",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -14,88 +14,110 @@
 <title>Novera</title>
 <style>
 :root{
-  --bg:#f6f5f1; --card:#ffffff; --text:#1d1d1b; --sub:#77746c; --line:#e6e3dc;
-  --accent:#1f6f5c; --accent-text:#ffffff; --badge:#d9482b; --new:#c27a00; --read:#a8a49b;
+  --bg:#f5f6f4; --card:#ffffff; --text:#202623; --sub:#77807b; --line:#e4e9e5;
+  --accent:#26735e; --accent-text:#ffffff; --badge:#d94f43; --new:#b7791f; --read:#a2aaa5;
+  --shadow:0 5px 18px rgba(25,45,35,.055); --shadow-strong:0 8px 24px rgba(25,45,35,.1);
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#161616; --card:#222222; --text:#ecebe7; --sub:#9a978f; --line:#333333;
-    --accent:#3fa58a; --accent-text:#0d1d18; --badge:#ff6b4d; --new:#f0b040; --read:#6b6862;
+    --bg:#151a17; --card:#202723; --text:#edf2ee; --sub:#a0aaa3; --line:#313b35;
+    --accent:#4caa88; --accent-text:#102219; --badge:#e66b5f; --new:#e0ad58; --read:#77827b;
+    --shadow:0 5px 18px rgba(0,0,0,.15); --shadow-strong:0 8px 24px rgba(0,0,0,.25);
   }
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;max-width:100%;margin:0;background:var(--bg);color:var(--text)}
 html{overscroll-behavior-y:contain;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;
-  width:100%;max-width:100vw;font-size:16px;line-height:1.45;padding-bottom:calc(88px + env(safe-area-inset-bottom));overscroll-behavior-y:contain;overflow-x:clip}
+  width:100%;max-width:100vw;font-size:16px;line-height:1.45;padding-bottom:calc(16px + env(safe-area-inset-bottom));overscroll-behavior-y:contain;overflow-x:clip}
 #appShell{width:100%;min-width:0;max-width:100vw}
-#appShell.pulling{transform:translateY(var(--pull-offset,0px));transition:none}
-#appShell.pull-settle{transform:translateY(var(--pull-offset,0px));transition:transform .22s ease-out}
 button{font:inherit;color:inherit}
 a{color:inherit;text-decoration:none}
 .hidden{display:none!important}
 
 .bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:4px;
-  padding:calc(env(safe-area-inset-top) + 6px) 8px 6px;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar h1{flex:1;margin:0 4px;font-size:18px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;background:var(--bg);
+  border-bottom:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.bar h1{flex:1;margin:0 6px;font-size:18px;letter-spacing:.01em;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .icon{width:40px;height:40px;border:0;background:none;font-size:22px;border-radius:10px;cursor:pointer}
 .icon:active{background:var(--line)}
 .icon.spin{animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .status{padding:6px 16px;font-size:12px;color:var(--sub);min-height:28px}
-.status.pull-active{color:var(--accent);font-weight:700}
 
-.empty{padding:48px 24px;text-align:center;color:var(--sub)}
+.empty{margin:24px 14px;padding:48px 24px;text-align:center;color:var(--sub);background:var(--card);border:1px solid var(--line);border-radius:18px}
 
-.card-row{position:relative;margin:0 12px 8px;border-radius:14px;overflow:hidden;background:var(--badge)}
+.card-row{position:relative;margin:0 14px 10px;border-radius:16px;overflow:hidden;background:var(--badge);box-shadow:var(--shadow)}
 .card-row::after{content:'削除';position:absolute;right:18px;top:50%;transform:translateY(-50%);color:#fff;font-size:14px;font-weight:700;pointer-events:none}
-.card{position:relative;z-index:1;display:flex;align-items:center;gap:10px;margin:0;padding:12px 12px 12px 14px;
-  background:var(--card);border-radius:14px;border:1px solid var(--line);touch-action:pan-y;transition:transform .2s ease,opacity .2s ease}
+.card{position:relative;z-index:1;display:flex;align-items:center;gap:12px;margin:0;padding:14px 14px 14px 16px;
+  background:var(--card);border-radius:16px;border:1px solid var(--line);touch-action:pan-y;transition:transform .2s ease,opacity .2s ease}
 .card.swiping{transition:none}
 .card.swipe-dismiss{transform:translateX(-110vw);opacity:0}
 .card-main{flex:1;min-width:0;cursor:pointer}
-.t{font-weight:700;font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.m{font-size:12px;color:var(--sub);margin-top:3px}
+.t{font-weight:700;font-size:15.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.m{font-size:12px;color:var(--sub);margin-top:4px;line-height:1.5}
 .card.done .t{color:var(--sub);font-weight:600}
 .side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
-.badge{background:var(--badge);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
+.badge{background:rgba(217,79,67,.12);color:var(--badge);font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px}
 .chip-new{color:var(--new);font-size:11px;font-weight:700}
-.next{background:var(--accent);color:var(--accent-text);font-size:13px;font-weight:700;padding:6px 12px;border-radius:10px}
+.next{background:var(--accent);color:var(--accent-text);font-size:13px;font-weight:700;padding:7px 13px;border-radius:10px}
 .warn{color:var(--badge)}
 
-.dhead{margin:4px 12px 12px;padding:14px;background:var(--card);border-radius:14px;border:1px solid var(--line)}
-.dhead .t{font-size:17px;-webkit-line-clamp:4}
-.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:9px 14px;border-radius:10px;
-  border:1px solid var(--line);background:var(--bg);font-size:14px;font-weight:600;cursor:pointer}
+.dhead{margin:8px 14px 16px;padding:18px;background:var(--card);border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.dhead .t{font-size:18px;line-height:1.5;-webkit-line-clamp:4}
+.actions{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 15px;border-radius:12px;
+  border:1px solid var(--line);background:var(--bg);font-size:14px;font-weight:650;cursor:pointer;transition:background .16s ease,transform .16s ease,border-color .16s ease}
 .btn.primary{background:var(--accent);color:var(--accent-text);border-color:var(--accent);flex:1}
 .btn.danger{color:var(--badge)}
-.hint{font-size:12px;color:var(--sub);margin:0 16px 6px}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.38;cursor:default;transform:none}
+.hint{font-size:12px;color:var(--sub);margin:0 18px 8px;line-height:1.6}
 
-.eps{list-style:none;margin:0 12px;padding:0;background:var(--card);border-radius:14px;border:1px solid var(--line);overflow:hidden}
+.eps{list-style:none;margin:0 14px;padding:0;background:var(--card);border-radius:16px;border:1px solid var(--line);overflow:hidden;box-shadow:var(--shadow)}
 .ep{display:flex;align-items:center;border-top:1px solid var(--line)}
 .ep:first-child{border-top:0}
-.ep a{flex:1;display:flex;align-items:center;gap:8px;padding:12px 14px;font-weight:600}
+.ep a{flex:1;display:flex;align-items:center;gap:8px;padding:13px 15px;font-weight:600;line-height:1.45}
 .ep.read a{color:var(--read);font-weight:400}
 .ep .tag{color:var(--new);font-size:11px;font-weight:700}
 .ep .here{color:var(--accent);font-size:11px;font-weight:700}
-.ep button{border:0;background:none;width:48px;height:44px;color:var(--read);font-size:17px;cursor:pointer}
+.ep button{border:0;background:none;width:76px;height:46px;color:var(--read);font-size:13px;font-weight:650;cursor:pointer}
 .ep.read button{color:var(--accent)}
+.ep button.read-check{font-size:18px}
 
-.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));
-  border:0;background:var(--accent);color:var(--accent-text);font-weight:700;font-size:15px;
-  padding:13px 22px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer}
-.fab.pull-follow{transform:translate(-50%,var(--pull-offset,0px));transition:none}
-.fab.pull-settle{transform:translate(-50%,var(--pull-offset,0px));transition:transform .22s ease-out}
+.pagination{display:flex;align-items:center;justify-content:center;gap:16px;margin:14px}
+.pagination .btn{min-width:44px;width:44px;padding:0;font-size:21px;border-radius:50%;background:var(--card);box-shadow:var(--shadow)}
+.pagination span{font-size:12px;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums}
 
-dialog{border:0;border-radius:16px;padding:18px;width:min(92vw,440px);background:var(--card);color:var(--text)}
-dialog::backdrop{background:rgba(0,0,0,.4)}
-dialog h2{margin:0 0 10px;font-size:17px}
-textarea{width:100%;min-height:96px;font:inherit;font-size:14px;padding:10px;border-radius:10px;
+dialog{border:1px solid var(--line);border-radius:20px;padding:22px;width:min(90vw,400px);background:var(--card);color:var(--text);box-shadow:var(--shadow-strong)}
+dialog::backdrop{background:rgba(12,22,17,.42);backdrop-filter:blur(3px)}
+dialog h2{margin:0 0 14px;font-size:18px;letter-spacing:.01em}
+.menu-actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:4px}
+.menu-actions .btn{width:100%;justify-content:flex-start;min-height:50px;padding:12px 16px}
+.menu-actions .btn::after{content:'›';margin-left:auto;font-size:20px;color:var(--sub);font-weight:400}
+textarea{width:100%;min-height:96px;font:inherit;font-size:16px;padding:10px;border-radius:10px;
   border:1px solid var(--line);background:var(--bg);color:var(--text);resize:vertical}
+#addDlg{width:min(90vw,440px)}
+#addDlg #addInput{min-height:120px;margin-top:2px}
+.read-start{width:100%;min-width:0;margin:16px 0 0;padding:12px 14px 10px;border:0;border-radius:14px;background:var(--bg)}
+.read-start legend{padding:0 4px;font-size:12px;font-weight:650;color:var(--sub)}
+.read-start .opt{margin-top:10px}
+.read-start input{accent-color:var(--accent)}
+#addDlg .dlg-actions{justify-content:space-between;margin-top:18px}
+#addDlg .dlg-actions .btn{padding:8px 16px;font-size:13px}
+#addDlg #addOk{flex:0}
+#backupDlg{width:min(92vw,460px)}
+.backup-export{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 8px}
+.backup-export span{font-size:13px;font-weight:650;color:var(--text)}
+#backupDlg #exportBtn,#backupDlg #importBtn,#backupDlg .dlg-actions .btn{padding:7px 12px;font-size:13px}
+#backupDlg #exportBtn{background:var(--card);color:var(--accent);border-color:var(--line);white-space:nowrap}
+#backupDlg #backupText{min-height:150px;margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:16px;line-height:1.55}
+#backupDlg .dlg-actions{justify-content:space-between;align-items:center;margin-top:12px}
+#backupDlg #importBtn{flex:0}
+#addDlg .dlg-actions .btn,#backupDlg .dlg-actions .btn{height:42px;min-height:42px;padding-top:0;padding-bottom:0}
 label.opt{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:8px}
 .dlg-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
-.small{font-size:12px;color:var(--sub);margin:6px 0 0}
+.small{font-size:12px;color:var(--sub);margin:6px 0 0;line-height:1.6}
 </style>
 </head>
 <body>
@@ -110,31 +132,42 @@ label.opt{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:8px}
 <main id="list"></main>
 <main id="detail" class="hidden"></main>
 </div>
-<button id="addBtn" class="fab">＋ 作品を追加</button>
-
 <dialog id="addDlg">
   <h2>作品を追加</h2>
   <textarea id="addInput" placeholder="作品ページのURLまたはNコード&#10;(改行で複数まとめて追加できます)"></textarea>
-  <label class="opt"><input type="radio" name="initRead" value="all" checked> 最新話まで読んだことにする</label>
-  <label class="opt"><input type="radio" name="initRead" value="none"> 1話から未読にする</label>
+  <fieldset class="read-start">
+    <legend>追加時の読了位置</legend>
+    <label class="opt"><input type="radio" name="initRead" value="all" checked> 最新話まで読んだことにする</label>
+    <label class="opt"><input type="radio" name="initRead" value="none"> 1話から未読にする</label>
+  </fieldset>
   <p id="addMsg" class="small"></p>
   <div class="dlg-actions">
-    <button class="btn" data-close>キャンセル</button>
-    <button class="btn primary" id="addOk" style="flex:0">追加</button>
+    <button class="btn" data-close>Cancel</button>
+    <button class="btn primary" id="addOk">Add</button>
   </div>
 </dialog>
 
 <dialog id="menuDlg">
-  <h2>バックアップ</h2>
-  <p class="small">登録作品と既読位置をテキストで書き出し・読み込みできます。メモアプリなどに保存しておくと、アプリを消しても復元できます。</p>
-  <div class="actions">
-    <button class="btn" id="exportBtn">書き出してコピー</button>
+  <h2>メニュー</h2>
+  <div class="menu-actions">
+    <button class="btn" id="chooseAddBtn">追加</button>
+    <button class="btn" id="chooseBackupBtn">バックアップ</button>
   </div>
-  <textarea id="backupText" placeholder="ここに貼り付けて「読み込み」" style="margin-top:10px"></textarea>
+  <div class="dlg-actions"><button class="btn" data-close>閉じる</button></div>
+</dialog>
+
+<dialog id="backupDlg">
+  <h2>バックアップ</h2>
+  <p class="small">登録作品と読書位置を保存・復元できます。端末を替える前に書き出してください。</p>
+  <div class="backup-export">
+    <span>バックアップデータ</span>
+    <button class="btn" id="exportBtn">Export &amp; Copy</button>
+  </div>
+  <textarea id="backupText" placeholder="ここにバックアップデータを貼り付け"></textarea>
   <p id="menuMsg" class="small"></p>
   <div class="dlg-actions">
-    <button class="btn" data-close>閉じる</button>
-    <button class="btn primary" id="importBtn" style="flex:0">読み込み</button>
+    <button class="btn" data-close>Cancel</button>
+    <button class="btn primary" id="importBtn">Import</button>
   </div>
 </dialog>
 
@@ -150,12 +183,15 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 
 let db = load();
 let current = null;     // 詳細表示中のNコード
+let detailPage = 1;
 let busy = false;
 let pullGesture = null;
-let pullSettleTimer = null;
 let swipeGesture = null;
 let suppressCardClickFor = null;
+let suppressDetailClick = false;
+const EPISODES_PER_PAGE = 100;
 const PULL_REFRESH_THRESHOLD = 72;
+const DETAIL_BACK_THRESHOLD = 80;
 
 /* ---------- 保存 ---------- */
 function load(){
@@ -274,7 +310,6 @@ function renderList(){
   $('#list').classList.remove('hidden');
   $('#detail').classList.add('hidden');
   $('#backBtn').classList.add('hidden');
-  $('#addBtn').classList.remove('hidden');
   $('#title').textContent = 'Novera';
   if(!busy) setStatus('');
 
@@ -282,7 +317,7 @@ function renderList(){
     (unread(b) > 0) - (unread(a) > 0) || String(b.lastup || '').localeCompare(String(a.lastup || '')));
 
   if(!list.length){
-    $('#list').innerHTML = '<div class="empty">まだ作品がありません。<br>下の「＋ 作品を追加」から登録してください。</div>';
+    $('#list').innerHTML = '<div class="empty">まだ作品がありません。<br>右上の「⋯」メニューから追加してください。</div>';
     return;
   }
 
@@ -310,20 +345,24 @@ function renderDetail(){
   $('#list').classList.add('hidden');
   $('#detail').classList.remove('hidden');
   $('#backBtn').classList.remove('hidden');
-  $('#addBtn').classList.add('hidden');
   $('#title').textContent = '';
 
   const read = n.read || 0, total = n.total || 0;
   const next = Math.min(read + 1, total);
   const status = n.type === 2 ? '短編' : (n.end === 0 ? '完結' : '連載中');
 
+  const pageCount = Math.max(1, Math.ceil(total / EPISODES_PER_PAGE));
+  detailPage = Math.min(Math.max(1, detailPage), pageCount);
+  const pageTop = Math.max(0, total - (detailPage - 1) * EPISODES_PER_PAGE);
+  const pageBottom = Math.max(1, total - detailPage * EPISODES_PER_PAGE + 1);
+
   let rows = '';
-  for(let i = total; i >= 1; i--){
+  for(let i = pageTop; i >= pageBottom; i--){
     const isRead = i <= read;
     const isNew = n.newFrom != null && i > n.newFrom;
     const readButton = isRead
-      ? `<button data-act="setunread" data-nc="${n.ncode}" data-no="${i}" aria-label="${n.type === 2 ? '本文' : '第' + i + '話'}から未読にする">未読</button>`
-      : `<button data-act="setread" data-nc="${n.ncode}" data-no="${i}" aria-label="${n.type === 2 ? '本文' : '第' + i + '話'}まで既読にする">✓</button>`;
+      ? `<button class="read-check" data-act="setunread" data-nc="${n.ncode}" data-no="${i}" aria-label="${n.type === 2 ? '本文' : '第' + i + '話'}を未読に戻す">✓</button>`
+      : `<button data-act="setread" data-nc="${n.ncode}" data-no="${i}" aria-label="${n.type === 2 ? '本文' : '第' + i + '話'}を既読にする">未読</button>`;
     rows += `<li class="ep${isRead ? ' read' : ''}">
       <a href="${epUrl(n, i)}" target="_blank" rel="noopener" data-act="read" data-nc="${n.ncode}" data-no="${i}">
         <span>${n.type === 2 ? '本文' : '第' + i + '話'}</span>
@@ -349,12 +388,23 @@ function renderDetail(){
         <button class="btn danger" data-act="remove" data-nc="${n.ncode}">削除</button>
       </div>
     </div>
-    <p class="hint">話をタップすると開いて既読になります。✓ でその話まで既読に変更できます。</p>
-    <ul class="eps">${rows}</ul>`;
+    <p class="hint">話をタップすると開いて既読になります。✓で既読を解除し、未読の話はボタンで既読にできます。</p>
+    <div class="pagination" aria-label="話数ページ移動">
+      <button class="btn" data-act="page" data-page="${detailPage - 1}" aria-label="新しい100話" title="新しい100話" ${detailPage <= 1 ? 'disabled' : ''}>＜</button>
+      <span>${detailPage} / ${pageCount} ページ</span>
+      <button class="btn" data-act="page" data-page="${detailPage + 1}" aria-label="古い100話" title="古い100話" ${detailPage >= pageCount ? 'disabled' : ''}>＞</button>
+    </div>
+    <ul class="eps">${rows}</ul>
+    <div class="pagination" aria-label="話数ページ移動">
+      <button class="btn" data-act="page" data-page="${detailPage - 1}" aria-label="新しい100話" title="新しい100話" ${detailPage <= 1 ? 'disabled' : ''}>＜</button>
+      <span>${detailPage} / ${pageCount} ページ</span>
+      <button class="btn" data-act="page" data-page="${detailPage + 1}" aria-label="古い100話" title="古い100話" ${detailPage >= pageCount ? 'disabled' : ''}>＞</button>
+    </div>`;
 }
 
 function openDetail(code){
   current = code;
+  detailPage = 1;
   render();
   window.scrollTo(0, 0);
 }
@@ -368,6 +418,12 @@ function closeDetail(){
 
 /* ---------- 操作 ---------- */
 document.addEventListener('click', e => {
+  if(suppressDetailClick){
+    suppressDetailClick = false;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    return;
+  }
   const cardMain = e.target.closest('.card-main');
   if(suppressCardClickFor && cardMain?.dataset.nc === suppressCardClickFor){
     suppressCardClickFor = null;
@@ -386,6 +442,12 @@ document.addEventListener('click', e => {
   }
   else if(act === 'setread'){ markRead(code, no, true); render(); }
   else if(act === 'setunread'){ markRead(code, no - 1, true); render(); }
+  else if(act === 'page'){
+    detailPage = Number(el.dataset.page);
+    renderDetail();
+    const episodes = $('#detail .eps');
+    if(episodes) window.scrollTo(0, Math.max(0, episodes.offsetTop - 56));
+  }
   else if(act === 'allread'){ markRead(code, db.novels[code].total, true); render(); }
   else if(act === 'remove'){
     if(confirm('「' + (db.novels[code].title || code) + '」を削除しますか?')){
@@ -397,24 +459,39 @@ document.addEventListener('click', e => {
 // 一覧カードは左へ十分にスワイプしきった場合だけ削除する。
 document.addEventListener('touchstart', e => {
   if(e.touches.length !== 1){
-    if(swipeGesture){ swipeGesture.card.classList.remove('swiping'); swipeGesture.card.style.transform = ''; swipeGesture = null; }
+    if(swipeGesture){
+      if(swipeGesture.kind === 'list') { swipeGesture.card.classList.remove('swiping'); swipeGesture.card.style.transform = ''; }
+      swipeGesture = null;
+    }
     return;
   }
   const card = e.target.closest('#list .card');
-  if(!card || e.target.closest('a,button,input,textarea') || busy) return;
-  swipeGesture = { card, x:e.touches[0].clientX, y:e.touches[0].clientY, axis:null, dx:0 };
+  if(card && !e.target.closest('a,button,input,textarea') && !busy){
+    swipeGesture = { kind:'list', card, x:e.touches[0].clientX, y:e.touches[0].clientY, axis:null, dx:0 };
+    return;
+  }
+  if(current && e.target.closest('#detail') && !e.target.closest('button,input,textarea') && !busy)
+    swipeGesture = { kind:'detail-back', x:e.touches[0].clientX, y:e.touches[0].clientY, axis:null, dx:0 };
 }, {passive:true});
 
 document.addEventListener('touchmove', e => {
   if(!swipeGesture) return;
-  if(e.touches.length !== 1){ swipeGesture.card.classList.remove('swiping'); swipeGesture.card.style.transform = ''; swipeGesture = null; return; }
+  if(e.touches.length !== 1){
+    if(swipeGesture.kind === 'list'){ swipeGesture.card.classList.remove('swiping'); swipeGesture.card.style.transform = ''; }
+    swipeGesture = null;
+    return;
+  }
   const t = e.touches[0], dx = t.clientX - swipeGesture.x, dy = t.clientY - swipeGesture.y;
   if(!swipeGesture.axis && (Math.abs(dx) > 8 || Math.abs(dy) > 8)){
     swipeGesture.axis = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'x' : 'y';
-    if(swipeGesture.axis === 'x') swipeGesture.card.classList.add('swiping');
+    if(swipeGesture.axis === 'x' && swipeGesture.kind === 'list') swipeGesture.card.classList.add('swiping');
   }
   if(swipeGesture.axis !== 'x') return;
   swipeGesture.dx = dx;
+  if(swipeGesture.kind === 'detail-back'){
+    if(dx > 0) e.preventDefault();
+    return;
+  }
   if(dx < 0){
     e.preventDefault();
     swipeGesture.card.style.transform = `translateX(${dx}px)`;
@@ -428,6 +505,14 @@ function finishSwipe(){
   const g = swipeGesture;
   swipeGesture = null;
   if(g.axis !== 'x') return;
+  if(g.kind === 'detail-back'){
+    if(g.dx >= DETAIL_BACK_THRESHOLD){
+      suppressDetailClick = true;
+      setTimeout(() => { suppressDetailClick = false; }, 500);
+      closeDetail();
+    }
+    return;
+  }
   const code = g.card.querySelector('[data-nc]')?.dataset.nc;
   suppressCardClickFor = code;
   setTimeout(() => { if(suppressCardClickFor === code) suppressCardClickFor = null; }, 500);
@@ -443,17 +528,17 @@ function finishSwipe(){
 document.addEventListener('touchend', finishSwipe, {passive:true});
 document.addEventListener('touchcancel', () => {
   if(!swipeGesture) return;
-  swipeGesture.card.classList.remove('swiping');
-  swipeGesture.card.style.transform = '';
+  if(swipeGesture.kind === 'list'){
+    swipeGesture.card.classList.remove('swiping');
+    swipeGesture.card.style.transform = '';
+  }
   swipeGesture = null;
 }, {passive:true});
 
-// 一覧・詳細の先頭で下方向へ引き下げると作品情報を更新する。
+// 一覧・詳細の先頭で下方向へ引き下げて離すと作品情報を更新する。
 document.addEventListener('touchstart', e => {
   if(e.touches.length !== 1){
-    if(pullGesture) settlePullPage();
     pullGesture = null;
-    $('#status').classList.remove('pull-active');
     return;
   }
   if(window.scrollY > 0 || busy || $('dialog[open]')) return;
@@ -464,10 +549,7 @@ document.addEventListener('touchstart', e => {
 document.addEventListener('touchmove', e => {
   if(!pullGesture) return;
   if(e.touches.length !== 1){
-    settlePullPage();
     pullGesture = null;
-    $('#status').classList.remove('pull-active');
-    if(!busy) setStatus('');
     return;
   }
   const t = e.touches[0], dx = t.clientX - pullGesture.x, dy = t.clientY - pullGesture.y;
@@ -476,70 +558,35 @@ document.addEventListener('touchmove', e => {
   if(pullGesture.axis !== 'y') return;
   if(dy <= 0){
     pullGesture.dy = 0;
-    setPullOffset(0);
-    $('#status').classList.remove('pull-active');
-    if(!busy) setStatus('');
     return;
   }
   e.preventDefault();
   pullGesture.dy = dy;
-  setPullOffset(dy);
-  $('#status').classList.add('pull-active');
-  $('#status').textContent = dy >= PULL_REFRESH_THRESHOLD ? '離して更新' : '下に引いて更新';
 }, {passive:false});
 
 function finishPull(){
   if(!pullGesture) return;
   const shouldRefresh = pullGesture.axis === 'y' && pullGesture.dy >= PULL_REFRESH_THRESHOLD;
   pullGesture = null;
-  settlePullPage();
-  $('#status').classList.remove('pull-active');
   if(shouldRefresh) refresh();
-  else if(!busy) setStatus('');
-}
-
-function setPullOffset(dy){
-  if(pullSettleTimer){ clearTimeout(pullSettleTimer); pullSettleTimer = null; }
-  $('#appShell').classList.remove('pull-settle');
-  $('#addBtn').classList.remove('pull-settle');
-  const offset = Math.min(Math.max(0, dy), 160) + 'px';
-  $('#appShell').style.setProperty('--pull-offset', offset);
-  $('#appShell').classList.add('pulling');
-  $('#addBtn').style.setProperty('--pull-offset', offset);
-  $('#addBtn').classList.add('pull-follow');
-}
-
-function settlePullPage(){
-  const shell = $('#appShell'), button = $('#addBtn');
-  if(!shell.classList.contains('pulling') && !button.classList.contains('pull-follow')) return;
-  if(pullSettleTimer){ clearTimeout(pullSettleTimer); pullSettleTimer = null; }
-  shell.classList.remove('pulling');
-  shell.classList.add('pull-settle');
-  button.classList.remove('pull-follow');
-  button.classList.add('pull-settle');
-  shell.style.setProperty('--pull-offset', '0px');
-  button.style.setProperty('--pull-offset', '0px');
-  pullSettleTimer = setTimeout(() => {
-    shell.classList.remove('pull-settle');
-    button.classList.remove('pull-settle');
-    shell.style.removeProperty('--pull-offset');
-    button.style.removeProperty('--pull-offset');
-    pullSettleTimer = null;
-  }, 240);
 }
 document.addEventListener('touchend', finishPull, {passive:true});
 document.addEventListener('touchcancel', () => {
   if(!pullGesture) return;
   pullGesture = null;
-  settlePullPage();
-  $('#status').classList.remove('pull-active');
-  if(!busy) setStatus('');
 }, {passive:true});
 
 $('#backBtn').onclick = closeDetail;
 $('#refreshBtn').onclick = refresh;
-$('#menuBtn').onclick = () => { $('#menuMsg').textContent = ''; $('#menuDlg').showModal(); };
-$('#addBtn').onclick = () => { $('#addMsg').textContent = ''; $('#addInput').value = ''; $('#addDlg').showModal(); };
+$('#menuBtn').onclick = () => $('#menuDlg').showModal();
+$('#chooseAddBtn').onclick = () => {
+  $('#menuDlg').close();
+  $('#addMsg').textContent = ''; $('#addInput').value = ''; $('#addDlg').showModal();
+};
+$('#chooseBackupBtn').onclick = () => {
+  $('#menuDlg').close();
+  $('#menuMsg').textContent = ''; $('#backupDlg').showModal();
+};
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
 
 $('#addOk').onclick = async () => {
@@ -582,7 +629,7 @@ $('#importBtn').onclick = () => {
     const d = JSON.parse($('#backupText').value);
     if(!d || typeof d.novels !== 'object') throw 0;
     if(!confirm('現在の内容を、貼り付けたバックアップで置き換えますか?')) return;
-    db = d; save(); current = null; render(); $('#menuDlg').close();
+    db = d; save(); current = null; render(); $('#backupDlg').close();
   }catch(e){ $('#menuMsg').textContent = '読み込めませんでした。テキストを確認してください。'; }
 };
 
